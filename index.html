@@ -1,0 +1,217 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin, Check } from "lucide-react";
+
+export default function SPIWebsite() {
+  const services = [
+    {
+      title: "CCTV Installation",
+      desc: "Design and install wired & wireless CCTV systems for homes and businesses.",
+    },
+    { title: "NVR / DVR Setup", desc: "Configuration, recording, and remote access setup." },
+    { title: "Access Control", desc: "Biometric systems, RFID, electronic door locks." },
+    { title: "Maintenance & Support", desc: "Service plans, warranty support, and upgrades." },
+  ];
+
+  const products = [
+    { name: "5MP Bullet Camera", price: "₹3,500" },
+    { name: "4-Channel NVR", price: "₹6,000" },
+    { name: "8-Port PoE Switch", price: "₹4,200" },
+    { name: "1TB Seagate HDD", price: "₹3,000" },
+  ];
+
+  const gallery = [
+    "https://via.placeholder.com/800x500?text=Install+1",
+    "https://via.placeholder.com/800x500?text=Install+2",
+    "https://via.placeholder.com/800x500?text=Install+3",
+    "https://via.placeholder.com/800x500?text=Install+4",
+  ];
+
+  const phone = "+91 9603998358";
+  const email = "spysecuresolutions@gmail.com";
+
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const form = new FormData(e.target);
+    const name = form.get("name") || "Customer";
+    const message = form.get("message") || "(no message)";
+    const subject = encodeURIComponent(`Website enquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}%0APhone: ${form.get("phone")}%0AEmail: ${form.get("email")}%0A%0AMessage:%0A${message}`);
+
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="bg-white shadow-sm sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-600 to-cyan-400 flex items-center justify-center text-white font-bold">SPI</div>
+            <div>
+              <h1 className="text-lg font-semibold">SPI Security Solutions</h1>
+              <p className="text-xs text-slate-500">Surveillance • Access Control • Support</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#services" className="hover:text-sky-600">Services</a>
+            <a href="#products" className="hover:text-sky-600">Products</a>
+            <a href="#gallery" className="hover:text-sky-600">Gallery</a>
+            <a href="#contact" className="hover:text-sky-600">Contact</a>
+          </nav>
+          <div className="flex items-center gap-4">
+            <a href={`tel:${phone}`} className="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-sky-600 text-white text-sm">
+              <Phone size={16} /> <span>{phone}</span>
+            </a>
+            <button onClick={() => document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})} className="px-3 py-2 rounded-lg border text-sm">Get Quote</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <motion.div initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
+            <h2 className="text-4xl font-extrabold leading-tight">Protecting what matters — reliable security solutions for homes & businesses</h2>
+            <p className="mt-4 text-slate-600">We design, install and maintain CCTV systems, access control, and networked recording solutions with clear pricing and dependable service.</p>
+
+            <div className="mt-6 flex gap-3">
+              <a href="#contact" className="px-5 py-3 rounded-lg bg-sky-600 text-white font-medium">Request a Quote</a>
+              <a href="#services" className="px-5 py-3 rounded-lg border">Our Services</a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-4 text-sm text-slate-700">
+              <div className="flex items-start gap-3">
+                <Check size={18} className="mt-1 text-sky-600" />
+                <div>
+                  <div className="font-semibold">Free Site Survey</div>
+                  <div className="text-xs">Assessments for optimal camera placement</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Check size={18} className="mt-1 text-sky-600" />
+                <div>
+                  <div className="font-semibold">Remote Support</div>
+                  <div className="text-xs">Setup remote viewing on phones and PCs</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.6 }} className="rounded-2xl overflow-hidden shadow-lg">
+            <img src="https://via.placeholder.com/900x560?text=Security+System" alt="Security" className="w-full h-full object-cover" />
+          </motion.div>
+        </section>
+
+        <section id="services" className="mt-16">
+          <h3 className="text-2xl font-semibold">Our Services</h3>
+          <p className="text-slate-600 mt-2">End-to-end security services from planning through maintenance.</p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+            {services.map((s) => (
+              <motion.div key={s.title} whileHover={{ y: -6 }} className="bg-white rounded-xl p-6 shadow-sm">
+                <div className="text-sky-600 font-semibold">{s.title}</div>
+                <div className="mt-2 text-sm text-slate-600">{s.desc}</div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        <section id="products" className="mt-16">
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-semibold">Featured Products & Pricing</h3>
+            <p className="text-sm text-slate-500">Retail & bulk pricing available — contact for a quote.</p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            {products.map((p) => (
+              <div key={p.name} className="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+                <div className="h-36 rounded-md bg-slate-100 flex items-center justify-center text-slate-400">Image</div>
+                <div className="font-semibold">{p.name}</div>
+                <div className="text-slate-600">{p.price}</div>
+                <div className="mt-auto">
+                  <a href={`tel:${phone}`} className="block text-center px-3 py-2 rounded-md border">Call to Buy</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="gallery" className="mt-16">
+          <h3 className="text-2xl font-semibold">Installations Gallery</h3>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+            {gallery.map((g, idx) => (
+              <div key={g} className="rounded-xl overflow-hidden shadow-sm">
+                <img src={g} alt={`gallery-${idx}`} className="w-full h-40 object-cover" />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16 bg-white rounded-xl p-6 shadow-sm">
+          <h3 className="text-2xl font-semibold">What clients say</h3>
+          <div className="mt-4 grid md:grid-cols-3 gap-4">
+            <blockquote className="p-4 border-l-4 border-sky-600">"Fast installation, clear pricing and reliable support." — R. Kumar</blockquote>
+            <blockquote className="p-4 border-l-4 border-sky-600">"We can view our shop cameras on mobile anytime." — A. Sharma</blockquote>
+            <blockquote className="p-4 border-l-4 border-sky-600">"Professional team and neat cable management." — S. Reddy</blockquote>
+          </div>
+        </section>
+
+        <section id="contact" className="mt-16 grid md:grid-cols-2 gap-8 items-start">
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <h3 className="text-2xl font-semibold">Get in touch</h3>
+            <p className="text-slate-600 mt-2">For quotes, service requests or technical help, contact us directly.</p>
+
+            <ul className="mt-6 space-y-4 text-sm text-slate-700">
+              <li className="flex items-start gap-3">
+                <Phone size={18} />
+                <div>
+                  <div className="font-semibold">Phone</div>
+                  <div className="text-slate-600">{phone}</div>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <Mail size={18} />
+                <div>
+                  <div className="font-semibold">Email</div>
+                  <div className="text-slate-600">{email}</div>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <MapPin size={18} />
+                <div>
+                  <div className="font-semibold">Service Area</div>
+                  <div className="text-slate-600">Hyderabad & surrounding areas (custom quotes for other cities)</div>
+                </div>
+              </li>
+            </ul>
+
+            <div className="mt-6">
+              <h4 className="font-semibold">Business hours</h4>
+              <div className="text-sm text-slate-600">Mon - Sat: 9:00 AM - 7:00 PM</div>
+            </div>
+          </div>
+
+          <form onSubmit={handleContactSubmit} className="bg-white rounded-xl p-6 shadow-sm">
+            <h3 className="text-2xl font-semibold">Send a message</h3>
+            <div className="mt-4 grid gap-3">
+              <input name="name" placeholder="Your name" className="w-full rounded-md border px-3 py-2" required />
+              <input name="phone" placeholder="Phone" className="w-full rounded-md border px-3 py-2" />
+              <input name="email" placeholder="Email" className="w-full rounded-md border px-3 py-2" />
+              <textarea name="message" rows={5} placeholder="How can we help?" className="w-full rounded-md border px-3 py-2" />
+              <div className="flex items-center gap-3">
+                <button type="submit" className="px-4 py-2 rounded-md bg-sky-600 text-white">Send message</button>
+                <button type="button" onClick={() => window.location.href = `tel:${phone}`} className="px-4 py-2 rounded-md border">Call Us</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <footer className="mt-16 py-8 text-sm text-slate-500 text-center">
+          © {new Date().getFullYear()} SPI Security Solutions — Phone: {phone} — Email: {email}
+        </footer>
+      </main>
+    </div>
+  );
+}
